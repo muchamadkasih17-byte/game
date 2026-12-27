@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #F7F4EE;
+  --color-paper-soft: #FBF9F5;
+  --color-limestone: #EDE8DE;
+  --color-limestone-dark: #DDD5C7;
+  --color-ink: #1F1D1A;
+  --color-ink-muted: #5C564E;
+  --color-ink-subtle: #787066;
+  --color-jade: #146B53;
+  --color-jade-dark: #0E4D3C;
+  --color-jade-soft: #E4F0EB;
+  --color-bronze: #8A6528;
+  --color-bronze-soft: #F3ECDD;
+  --color-crimson: #9E2A2B;
+  --color-crimson-soft: #F8EAE9;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom hairline range input matching archival bronze/jade aesthetic */
+input[type="range"].archival-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: #D6CEBE;
+  outline: none;
+}
+
+input[type="range"].archival-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #146B53;
+  border: 2px solid #FBF9F5;
+  box-shadow: 0 1px 3px rgba(31, 29, 26, 0.25);
+  cursor: pointer;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].archival-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].archival-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #146B53;
+  border: 2px solid #FBF9F5;
+  box-shadow: 0 1px 3px rgba(31, 29, 26, 0.25);
+  cursor: pointer;
+}
+
+/* Archival drop cap for narrative opening */
+.archival-dropcap::first-letter {
+  font-family: var(--font-display);
+  font-size: 3.25rem;
+  font-weight: 600;
+  line-height: 0.85;
+  float: left;
+  margin-right: 0.6rem;
+  margin-top: 0.2rem;
+  color: #146B53;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

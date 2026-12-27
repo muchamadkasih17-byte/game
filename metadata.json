@@ -1,0 +1,6 @@
+{
+  "name": "Jejak Sang Penjelajah — GDD Studio",
+  "description": "Dokumen desain gim interaktif untuk mematangkan narasi, teka-teki tiap bioma, mekanik bos Krag'thor, dan keseimbangan ekonomi koin/permata.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
